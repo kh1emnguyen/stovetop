@@ -1,13 +1,17 @@
 import { useState, useEffect } from 'react'
 
 /* ============================================================
-   The Stovetop — mock-up
+   The Stovetop — burner-knob investment tracker
    Burners on a stove: finite heat. Turn one up and, sooner or
-   later, another has to come down. Gauges how invested you've
-   been across pursuits, inner states, and interests. "Dailyish,
-   not daily" — ebbs and flows are the point, not a failure.
-   Sample starting values; adjustments persist to localStorage.
+   later, another has to come down. "Dailyish, not daily" —
+   ebbs and flows are the point, not a failure.
+
+   Starting values below are INFERRED from your journals
+   2026-05-13 through 2026-05-19 (Lenexa front-loading, BMSS
+   step-down, bathroom-scream day, writing draft active, etc.)
    ============================================================ */
+
+const INFERRED_AS_OF = '2026-05-19'
 
 const PLANES = [
   {
@@ -15,11 +19,11 @@ const PLANES = [
     name: 'Pursuits',
     blurb: 'The ventures and practices competing for your hours.',
     burners: [
-      { id: 'mindmatter', label: 'Mind Matter', start: 8, polarity: 'more',  note: 'Writing — currently the hottest burner.' },
-      { id: 'lenexa',     label: 'Lenexa',      start: 7, polarity: 'more',  note: 'Securing the steadier position.' },
-      { id: 'reading',    label: 'Reading',     start: 5, polarity: 'more',  note: 'Input that feeds the writing.' },
-      { id: 'celiva',     label: 'Celiva',      start: 3, polarity: 'more',  note: 'Saliva project — low flame right now.' },
-      { id: 'bmss',       label: 'BMSS',        start: 2, polarity: 'watch', note: 'Deliberately minimised emotional investment.' },
+      { id: 'lenexa',     label: 'Lenexa',      start: 9, polarity: 'watch', note: '"Front-loading Lenexa." ASH project demanding constant attention; pushing for full-time. Hottest burner.' },
+      { id: 'mindmatter', label: 'Mind Matter', start: 7, polarity: 'more',  note: '"Running Away from Reality" draft active; second piece dread named. High but second to Lenexa.' },
+      { id: 'reading',    label: 'Reading',     start: 4, polarity: 'more',  note: 'Background only — input that should feed the writing but hasn\'t been tended.' },
+      { id: 'bmss',       label: 'BMSS',        start: 3, polarity: 'watch', note: 'Deliberately stepping down as manager, retaining ordering. "No longer such a domineering issue."' },
+      { id: 'celiva',     label: 'Celiva',      start: 2, polarity: 'more',  note: 'Pilot study with MCRI in progress but receiving almost no surface area right now.' },
     ],
   },
   {
@@ -27,10 +31,10 @@ const PLANES = [
     name: 'Inner markers',
     blurb: 'The abstract states — harder to see, easy to let drift.',
     burners: [
-      { id: 'productivity', label: 'Productivity',          start: 8, polarity: 'watch', note: 'High output — but is it serving you or driving you?' },
-      { id: 'worth',        label: 'Worth tied to output',  start: 7, polarity: 'watch', note: 'How much you measure yourself by productivity. Lower is healthier.' },
-      { id: 'ego',          label: 'Ego detachment',        start: 4, polarity: 'more',  note: 'Observing thoughts rather than being them. Higher is healthier.' },
-      { id: 'somatic',      label: 'Somatic presence',      start: 3, polarity: 'more',  note: 'Feeling, meditating, being in the body.' },
+      { id: 'productivity', label: 'Productivity',          start: 9, polarity: 'watch', note: '"Pushing myself down another slippery slope of work and ambition." Pure-work mode.' },
+      { id: 'worth',        label: 'Worth tied to output',  start: 8, polarity: 'watch', note: '"Stunting development." Discontent unless producing. Lower is healthier.' },
+      { id: 'ego',          label: 'Ego detachment',        start: 3, polarity: 'more',  note: 'Flipped out at a customer 14 May, screamed in the bathroom. Not in observer mode.' },
+      { id: 'somatic',      label: 'Somatic presence',      start: 2, polarity: 'more',  note: '"Half-arsing my presence. I don\'t feel present enough." Phase-1 mode, not phase-3.' },
     ],
   },
   {
@@ -38,10 +42,10 @@ const PLANES = [
     name: 'Interests',
     blurb: 'Niche curiosities that go cold unless you tend them.',
     burners: [
-      { id: 'agentic',   label: 'Agentic systems',  start: 7, polarity: 'more', note: 'The OS build itself.' },
-      { id: 'sociology', label: 'Sociology',        start: 6, polarity: 'more', note: 'A curiosity worth keeping warm.' },
-      { id: 'longevity', label: 'Longevity science', start: 5, polarity: 'more', note: 'Feeds Health OS.' },
-      { id: 'traffic',   label: 'Traffic control',  start: 4, polarity: 'more', note: 'An obscure interest you noted down so it would not vanish.' },
+      { id: 'agentic',   label: 'Agentic systems',   start: 8, polarity: 'more', note: 'The OS build itself — the fleet, Pulse, Health OS, this app. Currently hot.' },
+      { id: 'longevity', label: 'Longevity science', start: 5, polarity: 'more', note: 'Health OS spec just written; growing curiosity.' },
+      { id: 'sociology', label: 'Sociology',         start: 3, polarity: 'more', note: 'Named in the 13 May entry as a curiosity worth keeping warm. Cool right now.' },
+      { id: 'traffic',   label: 'Traffic control',   start: 2, polarity: 'more', note: 'Obscure interest noted down on 13 May so it wouldn\'t vanish. Untended.' },
     ],
   },
 ]
@@ -126,7 +130,7 @@ export default function App() {
           }}>🔥</div>
           <div>
             <h1 style={{ fontSize: 21, fontWeight: 700 }}>The Stovetop</h1>
-            <p style={{ fontSize: 12.5, color: 'var(--muted)' }}>Finite heat across what you tend — mock-up with sample values</p>
+            <p style={{ fontSize: 12.5, color: 'var(--muted)' }}>Finite heat across what you tend — burner values inferred from journals as of {INFERRED_AS_OF}</p>
           </div>
         </div>
       </header>
@@ -213,9 +217,11 @@ export default function App() {
         {/* Footer */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 24 }}>
           <p style={{ fontSize: 11.5, color: 'rgba(243,236,228,0.3)', lineHeight: 1.6, maxWidth: 540 }}>
-            Mock-up. In the live build, burner positions are read from journal entries, Pulse
-            captures, and the weekly review rather than set by hand — the slider here is just to
-            feel the interaction. A fourth view would chart each burner's flame over the past weeks.
+            Starting positions are inferred from the journals around <strong style={{ color: 'rgba(243,236,228,0.5)' }}>{INFERRED_AS_OF}</strong> —
+            the Lenexa front-loading, the BMSS step-down, the bathroom-scream day,
+            the active writing draft. The slider lets you nudge any burner to feel the
+            interaction; in the live build, the journal-scout sub-agent recomputes these
+            from your latest entries + Pulse captures.
           </p>
           <button
             onClick={reset}
@@ -223,7 +229,7 @@ export default function App() {
               fontSize: 12, color: 'var(--muted)', flexShrink: 0,
               border: '1px solid var(--card-border)', borderRadius: 8, padding: '8px 14px',
             }}
-          >Reset to sample</button>
+          >Reset to journal-inferred</button>
         </div>
       </main>
     </div>
